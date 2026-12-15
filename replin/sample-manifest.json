@@ -1,0 +1,103 @@
+{
+  "name": "notewell",
+  "version": "0.1.0",
+  "description": "Personal knowledge base MCP server: create, search and link Markdown notes.",
+  "transport": "stdio",
+  "command": "notewell-mcp",
+  "args": [],
+  "env": {
+    "NOTEWELL_ROOT": "."
+  },
+  "tools": [
+    {
+      "name": "create_note",
+      "description": "Create a Markdown note. Use [[Title]] in the body to link other notes.",
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Note title (becomes the file name).",
+          "required": true
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "description": "Markdown body.",
+          "required": false
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "description": "Tags.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "search_notes",
+      "description": "Full-text search over titles, tags and bodies; the last term matches by prefix.",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Search query.",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "description": "Max results.",
+          "required": false,
+          "default": 10
+        }
+      ]
+    },
+    {
+      "name": "get_note",
+      "description": "Read a note by title or slug, with its tags, links and backlinks.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Title or slug.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "backlinks",
+      "description": "List the notes that link to a note.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Title or slug.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "daily_note",
+      "description": "Open (creating if needed) the daily note; optionally append a log line.",
+      "parameters": [
+        {
+          "name": "date",
+          "type": "string",
+          "description": "YYYY-MM-DD, default today.",
+          "required": false
+        },
+        {
+          "name": "append",
+          "type": "string",
+          "description": "Text to add as a timestamped bullet.",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "permissions": [
+    "filesystem"
+  ],
+  "models": [],
+  "size_mb": 0.1
+}

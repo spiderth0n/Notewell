@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>__SITE_TITLE__</title>
+  <meta name="description" content="A personal knowledge base of linked Markdown notes.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <a class="brand" href="#/">__SITE_TITLE__</a>
+    <input id="q" type="search" placeholder="Search notes&hellip;" aria-label="Search notes" autocomplete="off">
+    <span id="offline" class="badge" hidden>offline</span>
+  </header>
+  <div class="layout">
+    <nav id="side" aria-label="Notes">
+      <a href="#/">Home</a>
+      <a href="#/graph">Graph</a>
+      <a href="#/tags">Tags</a>
+      <h2>Notes</h2>
+      <ul id="note-list"></ul>
+    </nav>
+    <main id="main" tabindex="-1"><p>Loading&hellip;</p></main>
+  </div>
+  <noscript><p class="noscript">Notewell needs JavaScript to browse notes.</p></noscript>
+  <script src="search.js"><\/script>
+  <script src="app.js"><\/script>
+</body>
+</html>
